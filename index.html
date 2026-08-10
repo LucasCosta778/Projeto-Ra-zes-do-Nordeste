@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Nordeste</title>
+    <!-- Importando o arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+    
+    <!-- TELA 1: LOGIN -->
+    <div id="screen-login" class="screen auth-screen active">
+        <div class="auth-card">
+            <h1>Raízes do Nordeste</h1>
+            
+            <input type="email" id="login-email" class="input-field" placeholder="E-mail">
+            <div id="erro-login-email" class="error-message">⚠ Digite seu e-mail.</div>
+            
+            <input type="password" id="login-senha" class="input-field" placeholder="Senha">
+            <div id="erro-login-senha" class="error-message">⚠ Digite sua senha.</div>
+            
+            <div class="lgpd-container">
+                <input type="checkbox" id="lgpd-check">
+                <label for="lgpd-check">Li e concordo com a Política de Privacidade (LGPD).</label>
+            </div>
+            <div id="erro-lgpd" class="error-message">⚠ Você precisa aceitar a LGPD.</div>
+            
+            <button class="btn btn-primary" onclick="fazerLogin()">Entrar</button>
+            <p class="link-text" onclick="navegarPara('screen-cadastro')">Não tem conta? Cadastre-se aqui</p>
+        </div>
+    </div>
+
+    <!-- TELA DE CADASTRO -->
+    <div id="screen-cadastro" class="screen auth-screen">
+        <div class="auth-card">
+            <h2>Criar nova conta</h2>
+            
+            <div class="form-group">
+                <label for="cad-nome">Nome Completo</label>
+                <input type="text" id="cad-nome" class="input-field" placeholder="Digite seu nome completo">
+                <div id="erro-cad-nome" class="error-message">⚠ Digite seu nome completo.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="cad-email">E-mail</label>
+                <input type="email" id="cad-email" class="input-field" placeholder="seu@email.com">
+                <div id="erro-cad-email" class="error-message">⚠ Digite um e-mail válido.</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="cad-senha">Senha</label>
+                <input type="password" id="cad-senha" class="input-field" placeholder="Crie uma senha">
+                <div id="erro-cad-senha" class="error-message">⚠ Crie uma senha.</div>
+            </div>
+
+            <!-- Checkbox de LGPD específica para o Cadastro -->
+            <div class="lgpd-container">
+                <input type="checkbox" id="cad-lgpd-check">
+                <label for="cad-lgpd-check">Li e concordo com a Política de Privacidade (LGPD).</label>
+            </div>
+            <div id="erro-cad-lgpd" class="error-message">⚠ Você precisa aceitar a LGPD.</div>
+            
+            <button class="btn btn-success" onclick="fazerCadastro()">Finalizar Cadastro</button>
+            <p class="link-text" onclick="navegarPara('screen-login')">Já tem conta? Faça Login</p>
+        </div>
+    </div>
+
+    <!-- TELA 2: HOME (CARDÁPIO) -->
+    <div id="screen-home" class="screen">
+        <div class="home-header" style="background-color: var(--primary); color: white;">
+            <h2>Cardápio Raízes</h2>
+            <p style="color: #ffedd5;">Escolha suas delícias nordestinas</p>
+        </div>
+
+        <div class="content">
+            <div class="unit-selector-container">
+                <label class="unit-label">UNIDADE DE RETIRADA / ENTREGA</label>
+                <div class="select-wrapper">
+                    <span class="location-icon">📍</span>
+                    <select id="unidade-select" onchange="renderizarCardapio()">
+                        <option value="1">Recife - Boa Viagem</option>
+                        <option value="2">Caruaru - Shopping</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="lista-produtos">
+                <!-- Produtos injetados via JS -->
+            </div>
+        </div>
+
+        <!-- Barra de Navegação Inferior -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="navegarPara('screen-home')">
+                <span class="nav-icon">🍴</span>
+                <span>Cardápio</span>
+            </div>
+            <div class="nav-item" onclick="navegarPara('screen-cart')">
+                <span class="nav-icon">🛍️</span>
+                <span>Carrinho</span>
+            </div>
+            <div class="nav-item" onclick="verStatus()">
+                <span class="nav-icon">⏱️</span>
+                <span>Histórico</span>
+            </div>
+            <div class="nav-item" onclick="abrirFidelidade()">
+                <span class="nav-icon">⭐</span>
+                <span>Fidelidade</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- TELA DE FIDELIDADE (NOVA) -->
+    <div id="screen-loyalty" class="screen">
+        <div class="loyalty-container">
+            <div class="auth-card" style="text-align: center;">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">⭐ Fidelidade Raízes</h2>
+                <p style="color: var(--text-light); font-size: 14px; margin-bottom: 20px;">Cada R$ 1,00 gasto em compras vira 1 ponto para trocar por descontos!</p>
+                
+                <div style="background: #fffbeb; border: 2px dashed #f59e0b; padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                    <span style="font-size: 13px; color: #b45309; font-weight: bold; display: block;">SEU SALDO ATUAL</span>
+                    <span id="saldo-pontos" style="font-size: 32px; font-weight: 800; color: #d97706;">300</span>
+                    <span style="font-size: 14px; color: #b45309; display: block;">pontos</span>
+                </div>
+
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px; text-align: left; margin-bottom: 20px; font-size: 13px; color: var(--text-dark);">
+                    <p><strong>Regra de Resgate:</strong></p>
+                    <p style="margin-top: 5px;">• 200 pontos = 10% de desconto no pedido.</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="navegarPara('screen-home')"><span class="nav-icon">🍴</span><span>Cardápio</span></div>
+            <div class="nav-item" onclick="navegarPara('screen-cart')"><span class="nav-icon">🛍️</span><span>Carrinho</span></div>
+            <div class="nav-item" onclick="verStatus()"><span class="nav-icon">⏱️</span><span>Histórico</span></div>
+            <div class="nav-item active" onclick="abrirFidelidade()"><span class="nav-icon">⭐</span><span>Fidelidade</span></div>
+        </nav>
+    </div>
+
+    <!-- TELA 3: CARRINHO -->
+    <div id="screen-cart" class="screen">
+        <button class="back-btn" onclick="navegarPara('screen-home')">← Voltar</button>
+        <h2 style="margin-bottom: 20px;">Seu Pedido</h2>
+        
+        <div class="cart-list" id="itens-carrinho">
+            <!-- Itens do carrinho injetados via JS -->
+        </div>
+
+        <div class="loyalty-card">
+            <h4 style="color: #b45309; margin-bottom: 5px;">⭐ Fidelidade Raízes</h4>
+            <p style="color: #d97706; font-size: 14px;">Você tem 300 pontos.</p>
+            <button class="btn btn-loyalty" id="btn-desconto" onclick="aplicarDesconto()">Usar 200 pontos para 10% OFF</button>
+        </div>
+
+        <div class="total-row">
+            <span>Total:</span>
+            <span id="total-carrinho">R$ 0,00</span>
+        </div>
+
+        <div id="erro-carrinho" class="error-message" style="display: none; margin-top: 10px; text-align: center;"></div>
+        <button class="btn btn-success" onclick="iniciarPagamento()">Ir para Pagamento</button>
+    </div>
+
+    <!-- TELA 4: PAGAMENTO -->
+    <div id="screen-payment" class="screen">
+        <div class="spinner"></div>
+        <h2>Ambiente Seguro</h2>
+        <p style="color: #aaa; margin-top: 10px;">Processando Pagamento...</p>
+    </div>
+
+    <!-- TELA 5: STATUS DO PEDIDO -->
+    <div id="screen-status" class="screen">
+        <div id="conteudo-status" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; height: 100%; text-align: center;">
+            <!-- Conteúdo injetado via JS (Ativo ou Vazio) -->
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="navegarPara('screen-home')"><span class="nav-icon">🍴</span><span>Cardápio</span></div>
+            <div class="nav-item" onclick="navegarPara('screen-cart')"><span class="nav-icon">🛍️</span><span>Carrinho</span></div>
+            <div class="nav-item active" onclick="verStatus()"><span class="nav-icon">⏱️</span><span>Histórico</span></div>
+            <div class="nav-item" onclick="abrirFidelidade()"><span class="nav-icon">⭐</span><span>Fidelidade</span></div>
+        </nav>
+    </div>
+</div>
+
+<!-- Importando o arquivo JavaScript externo -->
+<script src="script.js"></script>
+</body>
+</html>
